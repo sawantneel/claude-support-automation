@@ -68,6 +68,7 @@ Customer / External Application
 
 ## Project Structure
 
+```text
 claude-support-automation/
 │
 ├── public/
@@ -93,6 +94,7 @@ claude-support-automation/
 ├── .gitignore
 ├── package.json
 └── README.md
+```
 
 ## Installation
 
@@ -313,4 +315,4 @@ Monitoring and alerting
 
 ## Purpose
 
-This project was created as a learning and portfolio project to demonstrate practical AI automation concepts including AI integration, API/webhook workflows, validation, debugging, testing, and configurable automation logic.
+This project demonstrates a practical AI automation workflow, including AI integration, API and webhook workflows, validation, debugging, automated testing, and configurable automation logic.
