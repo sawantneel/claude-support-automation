@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support</title>
+</head>
+
+<body>
+
+    <h1>Customer Support Request</h1>
+
+    <form id="supportForm">
+
+        <div>
+            <label>Name</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Email</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Message</label>
+            <br>
+            <textarea id="message" rows="6" cols="50" required></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        const form = document.getElementById("supportForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                message: document.getElementById("message").value
+            };
+
+            const response = await fetch("/api/support", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const responseData = await response.json();
+
+            result.textContent = responseData.message;
+        });
+    </script>
+
+</body>
+
+</html>
